@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cycles-batch"
+version = "0.1.0"
+description = "Batched multi-camera path tracing with Cycles for robot-learning environments on GPUs without RT cores"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = ["numpy", "torch"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/YeolJ00/cycles-batch"
+
+[project.optional-dependencies]
+usd = ["usd-core"]
+test = ["pytest"]
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["cycles_batch", "cycles_batch.isaaclab_renderer"]
+
+[tool.setuptools.package-data]
+cycles_batch = ["*.so", "_build_config.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["python"]

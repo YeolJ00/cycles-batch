@@ -1,0 +1,12 @@
+cycles-batch
+Copyright 2026 YeolJ00
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This software is built on Cycles (https://www.cycles-renderer.org/), developed by the Blender
+Foundation and the Cycles contributors and licensed under the Apache License, Version 2.0.
+patches/cycles-batch.patch is a modification of Cycles source files. scripts/build.sh downloads
+Cycles at the commit named in patches/CYCLES_COMMIT and applies the patch to it. Every file the
+patch changes carries the SPDX identifier Apache-2.0.
+
+Third-party software that the build downloads or links is listed in THIRD_PARTY_NOTICES.md.
