@@ -159,6 +159,14 @@ def main():
     for name in ("README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(os.path.join(ROOT, name), stage)
     project = open(os.path.join(ROOT, "pyproject.toml")).read()
+    # the README becomes the wheel's description, which a package index shows away from the
+    # repository: point its relative links and images at the repository (branch main)
+    repo = re.search(r'(?m)^Repository = "https://github\.com/([^"/]+/[^"/]+?)/?"', project)
+    if repo:
+        readme = open(os.path.join(stage, "README.md"), encoding="utf-8").read()
+        readme = re.sub(r'src="(?![a-z]+:)([^"]+)"', rf'src="https://raw.githubusercontent.com/{repo.group(1)}/main/\1"', readme)
+        readme = re.sub(r"\]\((?![a-z]+:|#)([^)\s]+)\)", rf"](https://github.com/{repo.group(1)}/blob/main/\1)", readme)
+        open(os.path.join(stage, "README.md"), "w", encoding="utf-8").write(readme)
     a = 'package-dir = {"" = "python"}\n'
     b = 'cycles_batch = ["*.so", "_build_config.py"]\n'
     if a not in project or b not in project:

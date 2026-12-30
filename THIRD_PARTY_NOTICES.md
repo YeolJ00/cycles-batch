@@ -55,6 +55,10 @@ that this meets their obligations.
 
 ## Assets
 
+The logo (`docs/logo.svg`) is set in Red Hat Display (Copyright 2024 The Red Hat Project
+Authors, https://github.com/RedHatOfficial/RedHatFont, SIL Open Font License 1.1). The file
+holds the outlines of its letters, not the font; `scripts/release/make_logo.py` draws it.
+
 No 3D assets are part of this repository. The benchmarks load NVIDIA SimReady assets
 (https://huggingface.co/datasets/nvidia/simready-assets, CC BY 4.0) and Isaac Sim's robot assets
 from the user's own copies.

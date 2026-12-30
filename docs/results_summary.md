@@ -12,7 +12,10 @@ with the same scene. Read the limits at the end before quoting a number.
   environments rendered to `rgb`. The robot moves every step. Times are medians in ms per step.
 - **Stock Cycles.** Cycles as it comes on the same GPU, inside the same tiled pipeline: the
   full kernel set, Cycles' own scheduling, every engine option of this project off, one sample
-  count for all cameras, and the denoiser's guard band path-traced.
+  count for all cameras, and the denoiser's guard band path-traced. Where its sample count has
+  a fraction (10.6, 14.4), that is the count at which its score meets Isaac RTX default's, and
+  its time is interpolated between the measured counts on either side (10 and 11 samples per
+  pixel at 128 x 128, 10 and 16 at full HD).
 - **Isaac RTX default.** What Isaac Lab runs headless by default: real-time path tracing with
   DLSS (quality mode: about two thirds of the resolution, then upscaled), one light sample,
   three bounces. DLAA is the same at full resolution.
@@ -98,7 +101,7 @@ timed at this size.
   0.02 mm for the fixed camera and 0.00 mm for the wrist camera on the moving hand; all pixels
   are within 1 cm.
 - **Color.** Exposure, tonemap, light units and ambient light follow Isaac RTX's camera pipeline
-  (README, "Color parity"). On the demo scene `rgb` is within 2.6/255 mean absolute error of
+  ([design.md](design.md), "Color parity"). On the demo scene `rgb` is within 2.6/255 mean absolute error of
   RTX's (PSNR 32.8 dB). The largest remaining difference: the darkest tenth of the pixels is
   about 22% darker in RTX, cause not found.
 - **Isolation.** A camera sees its own environment and shared objects only; the test suite

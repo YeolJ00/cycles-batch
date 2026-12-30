@@ -1,6 +1,6 @@
 # Development notes
 
-For people who change the renderer. Usage is in the README.
+For people who change the renderer. Usage is in [usage.md](usage.md), the design in [design.md](design.md).
 
 ## Layout
 
@@ -15,6 +15,8 @@ For people who change the renderer. Usage is in the README.
   `isaaclab_renderer/` (Isaac Lab 3.x backend).
 - `tests/` (pytest, no Isaac needed), `examples/`, `benchmarks/`, `scripts/gpu_check.py`
   (checks on a new GPU, JSON report).
+- `scripts/release/`: `build_wheel.py` and `third_party_licenses.py` (wheels, below) and
+  `make_logo.py`, which draws `docs/logo.svg`.
 
 ## Working on the patch
 
@@ -42,7 +44,7 @@ interpreter, and `_core.cpython-3xx` modules for several versions coexist.
 
 - The internal camera frame is OpenCV (+X right, +Y down, +Z forward); pixel centers are at
   i + 0.5. `BatchRenderer` takes quaternions as (w, x, y, z). Isaac Lab 3.x uses (x, y, z, w).
-- Cycles scene units are nits / 683. Colors follow Isaac RTX (README, "Color parity").
+- Cycles scene units are nits / 683. Colors follow Isaac RTX ([design.md](design.md), "Color parity").
 - Import `cycles_batch.isaac` and `cycles_batch.usd` only after Isaac Sim's app has started:
   they import `pxr`.
 - Build against oneTBB 2021.13 headers with Embree and OpenVDB off (build.sh does it). Isaac
@@ -87,7 +89,7 @@ at the BVH2 instance push, on lights that are hit, and after next-event light sa
 
 ## Engine options
 
-Each is a `BatchRenderer` argument with an environment override (README, "Engine options").
+Each is a `BatchRenderer` argument with an environment override ([usage.md](usage.md), "Engine options").
 They change speed, not images: `tests/test_engine_options.py`.
 
 - **Refit.** On a transform-only update the top level of the BVH2 is refitted and only those
@@ -175,6 +177,9 @@ What the wheel script does and checks:
   platform tag, and fails if the wheel lacks a file it staged.
 - It does not rename libraries (no `auditwheel repair`): one `libtbb.so.12` has to serve the
   whole process under Isaac Sim, and Open Image Denoise loads its device modules by name.
+- It points the relative links and images of the README, which becomes the wheel's
+  description, at the repository named in `pyproject.toml`: a package index shows the
+  description away from the repository.
 - With `--licenses` the wheel's metadata names the licenses of the bundled libraries
   (`License-Expression`) and holds their texts; without it the script says that the wheel is
   not for distribution. One bundled library, OpenImageIO, contains libheif
